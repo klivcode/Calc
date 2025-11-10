@@ -1,0 +1,74 @@
+:root {
+  --bg: #121212;
+  --panel: #1e1e1e;
+  --muted: #333;
+  --accent: #00bcd4;
+  --green: #0f0;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background-color: var(--bg);
+  color: #fff;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  outline: none;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: var(--accent);
+}
+
+.display {
+  width: 300px;
+  height: 54px;
+  font-size: 1.6rem;
+  text-align: right;
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background-color: var(--panel);
+  color: var(--green);
+  border: none;
+  outline: none;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 72px);
+  gap: 10px;
+  justify-content: center;
+}
+
+@media (max-width: 420px) {
+  .button-grid { grid-template-columns: repeat(4, 56px); }
+}
+
+button {
+  height: 64px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--muted);
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.12s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+}
+
+button:active { transform: translateY(1px) scale(0.997); }
+button:hover { filter: brightness(1.1); }
+
+button.equal { background-color: #1976d2; }
+button.clear { background-color: #e53935; }
+button.delete { background-color: #fbc02d; color: #111; }
